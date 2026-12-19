@@ -28,6 +28,10 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(glfw)
 
+if(DEFINED ENV{TERMUX_VERSION})
+    target_link_libraries(glfw PRIVATE m)
+endif()
+
 set_target_properties(glfw PROPERTIES
         PREFIX ""
         NO_SONAME ON

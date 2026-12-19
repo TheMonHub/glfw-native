@@ -14,6 +14,7 @@ build = {
     type = "cmake",
     variables = {
         INST_LIBDIR = "$(LIBDIR)",
+        INST_LUADIR = "$(LUADIR)",
         INSTALL = "ON"
     }
 }
