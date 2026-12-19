@@ -1,0 +1,46 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://kiso.dev/schemas/kiso.schema.json",
+    "title": "KISO Application Configuration",
+    "description": "Defines the application's metadata and dependencies.",
+    "type": "object",
+    "properties": {
+        "name": {
+            "title": "Application Name",
+            "description": "The display name of the application.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9 _.'()&+-]*[A-Za-z0-9_.'()&+-][A-Za-z0-9 _.'()&+-]*$",
+            "examples": [
+                "My Application",
+                "Worst Game Ever"
+            ]
+        },
+        "entry_point": {
+            "title": "Entry Point",
+            "description": "Name of the application's main Lua entry point file without the file extension specified.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "pattern": "^[A-Za-z0-9]+$",
+            "examples": [
+                "main",
+                "boot",
+                "start"
+            ]
+        },
+        "compile_bytecode": {
+            "title": "Compile Bytecode",
+            "description": "Whether to compile Lua source files to bytecode on pack.",
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "required": [
+        "name",
+        "entry_point",
+        "compile_bytecode"
+    ],
+    "additionalProperties": true
+}
